@@ -11,6 +11,6 @@ El Middleware Orientado a Mensajes (MOM) es un sistema distribuido que permite a
 
 # Integrantes
 * Camilo Córdoba
-* Juan Esteban Galvis
+* Juan Esteban Garcia
 * Nicolas Peña
 * Verónica Zapata
