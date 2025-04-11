@@ -79,7 +79,7 @@ o
 * Respuesta de Error (400):
  {  "detail": "Cola ya existe"}
 
-###Eliminar Cola
+### Eliminar Cola
 * Endpoint: DELETE /messages/queues/{queue_name}
 * Descripción: Elimina una cola existente
 * Parámetros de Path:
