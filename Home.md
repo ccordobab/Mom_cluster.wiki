@@ -7,7 +7,7 @@ El Middleware Orientado a Mensajes (MOM) es un sistema distribuido que permite a
 [Análisis y Diseño]
 [Diagramas de arquitectura]
 [Documentación de APIs]
-[Manual de implementación y uso]
+[Manual de implementación y uso](https://github.com/ccordobab/Mom_cluster/wiki/Manual-de-implementaci%C3%B3n-y-uso)
 
 # Integrantes
 * Camilo Córdoba
