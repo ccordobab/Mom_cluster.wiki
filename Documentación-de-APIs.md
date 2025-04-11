@@ -99,6 +99,59 @@ o
 * Respuesta Exitosa (200):
  {  "queues": ["cola1", "cola2", "..."]}
 
+## 2.4 Mensajería
+### Enviar Mensaje a Tópico
+* Endpoint: POST /messages/messages/topic/{topic_name}
+* Descripción: Envía un mensaje a un tópico específico
+* Parámetros de Path:
+  * topic_name: Nombre del tópico
+* Parámetros de Query:
+  * token: Token JWT de autenticación
+* Cuerpo de la Solicitud:
+ {  "sender": "string",  "content": "string"}
+* Respuesta Exitosa (200):
+ {  "message": "Mensaje enviado y replicado"}
+* Respuesta de Error (404):
+ {  "detail": "Tópico no encontrado"}
+
+### Recibir Mensajes de Tópico
+* Endpoint: GET /messages/messages/topic/{topic_name}
+* Descripción: Obtiene todos los mensajes de un tópico
+* Parámetros de Path:
+  * topic_name: Nombre del tópico
+* Respuesta Exitosa (200):
+ {  "messages": [    {      "sender": "string",      "content": "string",      "timestamp": "string"    }  ]}
+* Respuesta de Error (404):
+ {  "detail": "Tópico no encontrado"}
+
+### Enviar Mensaje a Cola
+* Endpoint: POST /messages/messages/queue/{queue_name}
+* Descripción: Envía un mensaje a una cola específica
+* Parámetros de Path:
+  * queue_name: Nombre de la cola
+* Parámetros de Query:
+  * token: Token JWT de autenticación
+* Cuerpo de la Solicitud:
+ {  "sender": "string",  "content": "string"}
+* Respuesta Exitosa (200):
+ {  "message": "Mensaje enviado a la cola"}
+* Respuesta de Error (404):
+ {  "detail": "Cola no encontrada"}
+
+### Consumir Mensaje de Cola
+* Endpoint: GET /messages/messages/queue/{queue_name}
+* Descripción: Consume (lee y elimina) el primer mensaje de una cola
+* Parámetros de Path:
+  * queue_name: Nombre de la cola
+* Parámetros de Query:
+  * token: Token JWT de autenticación
+* Respuesta Exitosa (200) con mensaje:
+ {  "message": {    "sender": "string",    "content": "string",    "timestamp": "string"  }}
+* Respuesta Exitosa (200) sin mensajes disponibles:
+ {  "message": null}
+* Respuesta de Error (404):
+ {  "detail": "Cola no encontrada"}
+
 # 3. API gRPC (MOM-MOM)
 La API gRPC permite la comunicación entre nodos del clúster MOM para replicación y sincronización de estado.
 
